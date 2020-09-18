@@ -31,6 +31,8 @@ function Form() {
             });
          }}
          onChange={(state, form) => console.log('onChange: ', form.get().values)}
+         resetOnUnmount
+         resetOnSubmit
       >
          <Grid container spacing={2}>
             <Grid container item xs={12} spacing={2}>
