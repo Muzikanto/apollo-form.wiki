@@ -25,7 +25,7 @@ function FormTextField(props: { name: string; validate?: FieldValidator<string>;
 ## With hook
 
 ```typescript jsx
-function FormTextField(props: { name: string; validate?: FieldValidator<string>; label: string }) {
+function FormTextField(props: { name: string; validate?: FieldValidator<string>; }) {
    const field = useField<string>({name: props.name, validate: props.validate});
 
    const showError = Boolean(field.touched && field.error);
