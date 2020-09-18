@@ -1,4 +1,4 @@
-```typescript
+```typescript jsx
 function Form() {
    const [initialState, setState] = React.useState({
       email: '1',
