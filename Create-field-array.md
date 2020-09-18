@@ -39,7 +39,7 @@ function FormTextFieldArray(props: { name: string; validate: FieldValidator<stri
 
 ```typescript jsx
 function FormTextFieldArray(props: { name: string; validate?: FieldValidator<string>; label: string }) {
-   const field = useFieldArray({ name: props.name, validate: props.validate });
+   const field = useFieldArray<string>({ name: props.name, validate: props.validate });
 
    const showError = Boolean(field.touched && field.error);
 
