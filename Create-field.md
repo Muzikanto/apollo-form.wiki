@@ -5,17 +5,15 @@ function FormTextField(props: { name: string; validate?: FieldValidator<string>;
    return (
       <Field<string> name={props.name} validate={props.validate}>
          {({ field }) => {
-            const err = Boolean(field.touched && field.error);
-            console.log('render ' + props.name);
+            const showError = Boolean(field.touched && field.error);
 
             return (
                <TextField
                   value={field.value}
                   onChange={e => field.setFieldValue(e.target.value)}
                   onBlur={() => field.setFieldTouched(true)}
-                  helperText={err ? field.error : undefined}
-                  error={Boolean(field.touched && field.error)}
-                  label={props.label}
+                  helperText={showError ? field.error : undefined}
+                  error={showError}
                />
             );
          }}
@@ -24,5 +22,24 @@ function FormTextField(props: { name: string; validate?: FieldValidator<string>;
 }
 ```
 
+## With hook
+
+```typescript jsx
+function FormTextField(props: { name: string; validate?: FieldValidator<string>; label: string }) {
+   const field = useField<string>({name: props.name, validate: props.validate});
+
+   const showError = Boolean(field.touched && field.error);
+
+   return (
+      <TextField
+         value={field.value}
+         onChange={e => field.setFieldValue(e.target.value)}
+         onBlur={() => field.setFieldTouched(true)}
+         helperText={showError ? field.error : undefined}
+         error={showError}
+      />
+   );
+}
+```
 
 
