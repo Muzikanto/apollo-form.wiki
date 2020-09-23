@@ -11,7 +11,6 @@ function Form() {
       <ApolloForm
          name='test'
          initialState={initialState}
-         enableReinitialize
          validationSchema={validationSchema}
          validate={({ values }) => {
             if (values.email === '12') {
